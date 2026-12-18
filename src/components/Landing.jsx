@@ -1,91 +1,167 @@
 import React from 'react';
-import { Box, Typography, Avatar, Button, Stack, Container } from '@mui/material';
+import { Box, Typography, Avatar, IconButton, Container, Link, Button, Chip } from '@mui/material';
+import EmailIcon from '@mui/icons-material/Email';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
-import EmailIcon from '@mui/icons-material/Email';
+import OrcidIcon from './OrcidIcon';
 import SchoolIcon from '@mui/icons-material/School';
+import DescriptionIcon from '@mui/icons-material/Description';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 
+const Landing = ({ landingData, news }) => {
 
-const Landing = ({ landingData }) => {
+  const socialLinks = [
+    { icon: <EmailIcon />, href: `mailto:${landingData.email}`, label: 'Email' },
+    { icon: <OrcidIcon />, href: landingData.orcid, label: 'ORCID' },
+    { icon: <GitHubIcon />, href: landingData.github, label: 'GitHub' },
+    { icon: <LinkedInIcon />, href: landingData.linkedIn, label: 'LinkedIn' },
+  ];
+
   return (
-    <Box
-      id="home"
-      sx={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: 'background.default', // Use theme background
-      }}
-    >
-      <Container>
-        <Box sx={{ textAlign: 'center' }}>
-          <Avatar
-            src="/Portfolio/profile2.png"
-            sx={{
-              width: 250,
-              height: 250,
-              margin: '0 auto',
-              mb: 2,
-              border: '3px solid #00796B',
-            }}
-          />
-          <Typography variant="h3" sx={{ fontWeight: 'bold', color: 'primary.main', mb: 1 }}>
-            Sutapa Dey Tithi (She/Her)
-          </Typography>
-          <Typography variant="h5" sx={{ mb: 2 }}>
-            PhD Student | Researcher | Software Developer
-          </Typography>
-          <Typography variant="body1" sx={{ mb: 3, color: 'text.primary' }}>
-            Hi, I am a PhD student in the Game2Learn lab at North Carolina State University, where I am advised by Dr. Tiffany Barnes. I specialize in <strong>AI in Education</strong> and <strong>Human-Computer Interaction</strong>,
-            focusing on adaptive learning technologies to enhance student learning outcomes.
-          </Typography>
-          <Stack direction="row" spacing={2} justifyContent="center">
-            <Button
-              variant="contained"
-              color="secondary"
-              startIcon={<SchoolIcon />}
-              href={landingData.cv}
-              target="_blank"
-            >
-              CV
-            </Button>
-            <Button
-              variant="contained"
-              color="secondary"
-              startIcon={<SchoolIcon />}
-              href={landingData.scholar}
-              target="_blank"
-            >
-              Google Scholar
-            </Button>
+    <Box id="home" sx={{ py: { xs: 4, md: 6 }, backgroundColor: 'background.default' }}>
+      <Container maxWidth="md">
+        {/* Hero */}
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: { xs: 'column-reverse', sm: 'row' },
+            alignItems: { xs: 'flex-start', sm: 'center' },
+            justifyContent: 'space-between',
+            gap: 4,
+            mb: 4,
+          }}
+        >
+          <Box>
+            <Typography variant="h1" sx={{ fontSize: { xs: '2.25rem', md: '3rem' }, lineHeight: 1.1, mb: 1.5 }}>
+              {landingData.firstName}
+            </Typography>
+            <Typography sx={{ color: 'text.secondary', fontSize: '1.05rem', mb: 2.5 }}>
+              {landingData.title} · {landingData.department}
+              <br />
+              {landingData.affiliation}
+            </Typography>
 
-            <Button
-              variant="contained"
-              color="secondary"
-              startIcon={<LinkedInIcon />}
-              href={landingData.linkedIn}
-            >
-              LinkedIn
-            </Button>
-            <Button
-              variant="contained"
-              color="secondary"
-              startIcon={<GitHubIcon />}
-              href={landingData.github}
-            >
-              GitHub
-            </Button>
-            <Button
-              variant="contained"
-              color="secondary"
-              startIcon={<EmailIcon />}
-              href={`mailto:${landingData.email}`}
-            >
-              Email
-            </Button>
-          </Stack>
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, mb: 1.5 }}>
+              <Button variant="contained" disableElevation startIcon={<DescriptionIcon />}
+                href={landingData.cv} target="_blank" rel="noopener noreferrer">
+                CV
+              </Button>
+              <Button variant="outlined" startIcon={<SchoolIcon />}
+                href={landingData.scholar} target="_blank" rel="noopener noreferrer">
+                Google Scholar
+              </Button>
+            </Box>
+
+            <Box sx={{ display: 'flex', gap: 0.5, ml: -1 }}>
+              {socialLinks.map((link) => (
+                <IconButton
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={link.label}
+                  sx={{ color: 'text.secondary', '&:hover': { color: 'primary.main' } }}
+                >
+                  {link.icon}
+                </IconButton>
+              ))}
+            </Box>
+          </Box>
+
+          <Avatar
+            src={landingData.profileImage}
+            alt={landingData.firstName}
+            sx={{ width: { xs: 140, md: 200 }, height: { xs: 140, md: 200 }, flexShrink: 0 }}
+          />
         </Box>
+
+        {/* Bio */}
+        <Typography
+          variant="body1"
+          sx={{
+            mb: 1.5,
+            '& a': { color: 'primary.main', textDecoration: 'none', '&:hover': { textDecoration: 'underline' } },
+          }}
+          dangerouslySetInnerHTML={{ __html: landingData.bio }}
+        />
+
+        {/* Contact */}
+        <Typography sx={{ color: 'text.secondary', fontSize: '0.9rem', mb: 3 }}>
+          {landingData.email} · {landingData.location}
+        </Typography>
+
+        {/* Research interests */}
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 5 }}>
+          {['AI in Education', 'Data Mining', 'Reinforcement Learning', 'Human-Computer Interaction'].map((interest) => (
+            <Chip key={interest} label={interest} />
+          ))}
+        </Box>
+
+            {/* News — inline, no separate section */}
+            {news && news.length > 0 && (
+              <Box>
+                <Typography variant="h4" component="h2" sx={{ fontSize: '1.5rem', mb: 2 }}>
+                  Recent news
+                </Typography>
+                <Box
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Recent news"
+                  sx={{ maxHeight: 180, overflowY: 'auto', border: '1px solid', borderColor: 'divider', borderRadius: 1, px: 2, py: 1 }}
+                >
+                <Box component="table" sx={{ width: '100%', borderCollapse: 'collapse' }}>
+                  <tbody>
+                    {news.map((item, index) => (
+                      <Box component="tr" key={index}>
+                        <Box
+                          component="td"
+                          sx={{
+                            py: 0.6,
+                            pr: 2,
+                            verticalAlign: 'top',
+                            whiteSpace: 'nowrap',
+                            color: 'text.secondary',
+                            fontSize: '0.85rem',
+                          }}
+                        >
+                          {item.date}
+                        </Box>
+                        <Box
+                          component="td"
+                          sx={{
+                            py: 0.6,
+                            verticalAlign: 'top',
+                            color: 'text.primary',
+                            fontSize: '0.95rem',
+                            lineHeight: 1.5,
+                            '& strong': { fontWeight: 600 },
+                          }}
+                        >
+                          <span dangerouslySetInnerHTML={{ __html: item.content }} />
+                          {item.link && (
+                            <Link
+                              href={item.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              sx={{
+                                ml: 0.75,
+                                color: 'text.secondary',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                '&:hover': { color: 'secondary.main' },
+                              }}
+                            >
+                              <OpenInNewIcon sx={{ fontSize: 13 }} />
+                            </Link>
+                          )}
+                        </Box>
+                      </Box>
+                    ))}
+                  </tbody>
+                </Box>
+                </Box>
+              </Box>
+            )}
       </Container>
     </Box>
   );

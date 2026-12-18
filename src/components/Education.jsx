@@ -1,42 +1,102 @@
 import React from 'react';
-import { Box, Typography, Container } from '@mui/material';
+import { Box, Typography, Container, Link, useTheme } from '@mui/material';
+import SectionTitle from './SectionTitle';
+import SchoolIcon from '@mui/icons-material/School';
 
 const Education = ({ education }) => {
+  const theme = useTheme();
+
   return (
-    <Box id="education" sx={{py: 8, backgroundColor: '#ffffff' }}>
-      <Container>
-        <Typography variant="h4" component="h2" gutterBottom>Education</Typography>
-        {education.map((data, index) => (
-          <Box key={index} sx={{ mb: 4 }}>
-            {data.university2 && (
-              <Box sx={{ mb: 4 }}>
-                <Typography variant="h5" component="h3">{data.university2}</Typography>
-                <Typography variant="subtitle1" sx={{ mb: 1 }}>{data.degree2}</Typography>
-                <Typography variant="body1" sx={{ mb: 1 }}>
-                  CGPA: 3.93<br />
-                  Research Area: AI in Education, Human-Computer Interaction<br />
-                  Advisor: <a href="https://scholar.google.com/citations?hl=en&user=2hemeGMAAAAJ" target="_blank" rel="noreferrer">Dr. Tiffany Barnes</a>
+    <Box
+      id="education"
+      sx={{
+        py: { xs: 4, md: 6 },
+        backgroundColor: 'background.default',
+      }}
+    >
+      <Container maxWidth="md">
+        <SectionTitle>Education</SectionTitle>
+
+        {/* Education Items */}
+        <Box>
+          {education.map((edu, index) => (
+            <Box
+              key={index}
+              sx={{
+                mb: index < education.length - 1 ? 2 : 0,
+                pb: index < education.length - 1 ? 2 : 0,
+                borderBottom: index < education.length - 1 ? '1px solid' : 'none',
+                borderColor: 'divider',
+              }}
+            >
+              {/* University & Date */}
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'baseline',
+                  gap: 1,
+                  flexWrap: 'wrap',
+                }}
+              >
+                <Typography
+                  variant="h6"
+                  sx={{
+                    fontWeight: 500,
+                    color: 'text.primary',
+                    fontSize: '1rem',
+                  }}
+                >
+                  {edu.university}
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {data.fromDate2} - {data.toDate2}
+                <Typography
+                  variant="caption"
+                  sx={{ color: 'text.secondary', fontSize: '0.875rem' }}
+                >
+                  {edu.fromDate} — {edu.toDate}
                 </Typography>
               </Box>
-            )}
 
-            <Box>
-              <Typography variant="h5" component="h3">{data.university}</Typography>
-              <Typography variant="subtitle1" sx={{ mb: 1 }}>{data.degree}</Typography>
-              <Typography variant="body1" sx={{ mb: 1 }}>
-                CGPA: {3.62}<br />
-                Research Area: Human-Computer Interaction, Health Informatics, Bioinformatics<br />
-                Thesis Supervisor: <a href="https://scholar.google.com/citations?user=9d52x-cAAAAJ&hl=en" target="_blank" rel="noreferrer">Dr. Mohammad Saifur Rahman</a>
+              {/* Degree · GPA */}
+              <Typography
+                variant="body2"
+                sx={{
+                  color: 'text.secondary',
+                  fontSize: '0.95rem',
+                  mb: 0.3,
+                }}
+              >
+                {edu.degree} · GPA: {edu.gpa}
               </Typography>
-              <Typography variant="body2" color="text.secondary">
-                {data.fromDate} - {data.toDate}
+
+              {/* Research · Advisor */}
+              <Typography
+                variant="body2"
+                sx={{
+                  color: 'text.secondary',
+                  fontSize: '0.875rem',
+                  lineHeight: 1.5,
+                }}
+              >
+                {edu.researchArea} · Advisor:{' '}
+                <Link
+                  href={edu.advisorLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{
+                    color: 'text.primary',
+                    textDecoration: 'underline',
+                    '&:hover': {
+                      opacity: 0.7,
+                    },
+                  }}
+                >
+                  {edu.advisor}
+                </Link>
               </Typography>
             </Box>
-          </Box>
-        ))}
+          ))}
+        </Box>
       </Container>
     </Box>
   );
