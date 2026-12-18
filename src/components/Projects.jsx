@@ -29,9 +29,15 @@ const Projects = ({ projects }) => {
       <Container maxWidth="md">
         <SectionTitle>Projects</SectionTitle>
 
+        {[['research', 'Research Projects'], ['course', 'Course Projects']].map(([category, heading]) => (
+          <Box key={category} sx={{ mb: 5, '&:last-child': { mb: 0 } }}>
+            <Typography variant="h6" component="h3" sx={{ mb: 2 }}>
+              {heading}
+            </Typography>
+
         {/* Projects Grid */}
         <Grid container spacing={2.5}>
-          {projects.map((project, index) => (
+          {projects.filter((project) => project.category === category).map((project, index) => (
             <Grid item xs={12} sm={6} key={index}>
               <Card
                 sx={{
@@ -100,10 +106,6 @@ const Projects = ({ projects }) => {
                       lineHeight: 1.5,
                       mb: 1,
                       fontSize: '0.9rem',
-                      display: '-webkit-box',
-                      WebkitLineClamp: 2,
-                      WebkitBoxOrient: 'vertical',
-                      overflow: 'hidden',
                     }}
                   >
                     {project.description}
@@ -111,7 +113,7 @@ const Projects = ({ projects }) => {
 
                   {/* Tags */}
                   <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 1 }}>
-                    {project.tags.slice(0, 4).map((tag, idx) => (
+                    {project.tags.map((tag, idx) => (
                       <Chip
                         key={idx}
                         label={tag}
@@ -122,13 +124,6 @@ const Projects = ({ projects }) => {
                         }}
                       />
                     ))}
-                    {project.tags.length > 4 && (
-                      <Chip
-                        label={`+${project.tags.length - 4}`}
-                        size="small"
-                        sx={{ height: 20, fontSize: '0.75rem' }}
-                      />
-                    )}
                   </Box>
 
                   {/* Links */}
@@ -226,6 +221,8 @@ const Projects = ({ projects }) => {
             </Grid>
           ))}
         </Grid>
+          </Box>
+        ))}
       </Container>
     </Box>
   );

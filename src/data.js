@@ -174,6 +174,7 @@ const data = {
   projects: [
     {
       title: "DeepThought Intelligent Tutoring System",
+      category: "research",
       description: "Deep Thought is an intelligent tutor for the practice of solving logic proof problems in graphical representation. We have been incrementally augmenting the tutor with data-driven and machine learning methods for adaptive scaffolding, hint generation, learning activity selection to improve student learning of proof solving and reduce tutor dropout. Our long-term goal is an intelligent tutor for logic-proof construction that is fully data-driven and can adapt to students' learning without the need for further expert input.",
       tags: ["Web Development", "Data Mining", "Machine Learning", "Reinforcement Learning"],
       image: "/Portfolio/DT_2.jpg",
@@ -185,6 +186,7 @@ const data = {
     },
     {
       title: "Classifying Cassava Leaf Diseases",
+      category: "course",
       description: "In this project, we will leverage state-of-the-art pre-trained CNN architectures, such as ResNet, EfficientNet, or MobileNet, and adapt them to our specific task through transfer learning. These common leaf diseases can be detected early for effective treatment and boosting crop productivity.",
       tags: ["Python", "scikit-learn", "ResNet50", "EfficientNet-B0", "Data Augmentation"],
       image: "/Portfolio/leaf_disease.png",
@@ -197,6 +199,7 @@ const data = {
     },
     {
       title: "Automated Parkinson’s Disease Assessment System",
+      category: "research",
       description: "Web-based application for remote Parkinson's disease (PD) assessment using video and audio analysis.",
       tags: ["React", "Node", "Firebase", "Python", "OpenCV", "scikit-learn"],
       image: "/Portfolio/PD.png",
@@ -209,6 +212,7 @@ const data = {
     },
     {
       title: "Intelligent Team Formation Platform:",
+      category: "course",
       description: "A web application enabling project-based team formation with real-time communication features.",
       tags: ["React", "Flask", "Python", "PostgreSQL"],
       image: "/Portfolio/team_formation_project.png",
@@ -221,6 +225,7 @@ const data = {
     },
     {
       title: "Line of Action",
+      category: "course",
       description: "I have designed a Java-based UI and written move logic using adversarial search with alpha-beta pruning.",
       tags: ["Java", "Alpha-beta Pruning", "Adversarial search"],
       image: "/Portfolio/A_star_search.png",
@@ -233,6 +238,7 @@ const data = {
     },
     {
       title: "Learn Math Educational Platform",
+      category: "course",
       description: "It is a Math learning platform where students can practice, watch tutorials and give quizzes. Instructors create Rubric-based written questions, short questions and tutorials as well, and there are moderators to check the quality of the contents.",
       tags: ["React", "Node", "PostgreSQL"],
       image: "/Portfolio/learn_math.png",
@@ -245,6 +251,7 @@ const data = {
     },
     {
       title: "Network Based GRE System Exam",
+      category: "course",
       description: "In this project, I have implemented a quiz system based on JavaFX and socket programming.",
       tags: ["Java", "Socket Programming"],
       image: "/Portfolio/socket_prog.png",
@@ -257,6 +264,7 @@ const data = {
     },
     {
       title: "Dino-Run",
+      category: "course",
       description: "It is a microcontroller project that covers the features of Google Chrome's offline game, well known as Dinosaur game.",
       tags: ["ATMega-32", "LED matrix", "joystick", "sound sensor"],
       image: "/Portfolio/pin_diagram.png",
